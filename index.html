@@ -27,6 +27,7 @@ body {
   display:flex; justify-content:center; align-items:flex-start;
   position:relative;
 }
+/* أيقونات الخلفية */
 .bg-decoration {
   position:fixed; font-size:3rem; opacity:.15;
   pointer-events:none; z-index:0;
@@ -48,17 +49,14 @@ body {
   padding:25px 30px; color:#fff; text-align:center;
   position:relative; overflow:hidden;
 }
-.app-header::before { content:'âœ¨'; position:absolute; top:10px; left:20px; font-size:2rem; animation: sparkle 2s ease-in-out infinite; }
-.app-header::after { content:'ðŸŒŸ'; position:absolute; bottom:10px; right:20px; font-size:2rem; animation: sparkle 2s ease-in-out infinite 1s; }
-@keyframes sparkle { 0%,100% { opacity:.5; transform:scale(1); } 50% { opacity:1; transform:scale(1.3); } }
 .header-title { font-family:'Fredoka', sans-serif; font-size:1.6rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:10px; }
-.header-subtitle { font-size:1rem; color:rgba(255,255,255,.9); margin-bottom:4px; }
+.header-subtitle { font-size:1rem; color:rgba(255,255,255,.9); margin-bottom:4px; display:flex; align-items:center; justify-content:center; gap:6px; }
 .header-subtitle strong { color: var(--yellow); }
-.header-credit { font-size:.85rem; color:rgba(255,255,255,.8); font-style:italic; margin-top:6px; }
+.header-credit { font-size:.85rem; color:rgba(255,255,255,.8); font-style:italic; margin-top:6px; display:flex; align-items:center; justify-content:center; gap:6px; }
 .screen { display:none; padding:30px; }
 .screen.active { display:block; animation: slideIn .5s ease; }
 @keyframes slideIn { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
-.start-emoji { font-size:4rem; text-align:center; margin-bottom:10px; animation: wiggle 2s ease-in-out infinite; }
+.start-icon { font-size:4rem; text-align:center; margin-bottom:10px; color: var(--coral); animation: wiggle 2s ease-in-out infinite; }
 @keyframes wiggle { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 .start-title { text-align:center; font-family:'Fredoka', sans-serif; font-size:1.5rem; color:var(--teal); margin-bottom:25px; }
 .form-group { margin-bottom:18px; }
@@ -79,10 +77,11 @@ body {
   margin:22px 0; font-size:.95rem; color:#7a4a1a;
   display:flex; gap:12px; align-items:flex-start;
 }
-.notice-box i { color:var(--orange); font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+.notice-box > i { color:var(--orange); font-size:1.3rem; flex-shrink:0; margin-top:2px; }
 .notice-box strong { display:block; margin-bottom:4px; color:#5a3510; }
 .notice-box ul { margin-top:8px; padding-left:20px; font-size:.9rem; }
-.notice-box li { margin-bottom:3px; }
+.notice-box li { margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.notice-box li i { color: var(--orange); width:16px; text-align:center; }
 .btn {
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
   width:100%; padding:16px 28px; border:none; border-radius:16px;
@@ -99,10 +98,11 @@ body {
 .part-dot {
   width:40px; height:40px; border-radius:50%; background:#e0e8e6;
   display:flex; align-items:center; justify-content:center;
-  font-size:1.2rem; transition:all .4s; border:3px solid transparent; opacity:.5;
+  font-size:1.1rem; transition:all .4s; border:3px solid transparent; opacity:.5;
+  color: var(--text-dark);
 }
-.part-dot.active { background: linear-gradient(135deg, var(--coral), var(--orange)); border-color: var(--coral-dark); transform:scale(1.15); box-shadow:0 5px 15px rgba(224,122,95,.4); opacity:1; }
-.part-dot.done { background: var(--mint); opacity:1; }
+.part-dot.active { background: linear-gradient(135deg, var(--coral), var(--orange)); border-color: var(--coral-dark); transform:scale(1.15); box-shadow:0 5px 15px rgba(224,122,95,.4); opacity:1; color: #fff; }
+.part-dot.done { background: var(--mint); opacity:1; color: #fff; }
 .progress-bar { height:12px; background:#e0e8e6; border-radius:20px; overflow:hidden; margin-bottom:20px; }
 .progress-fill {
   height:100%;
@@ -138,7 +138,7 @@ body {
 }
 @keyframes pulseTimer { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
 .q-content { margin-bottom:30px; }
-.q-title { font-family:'Fredoka', sans-serif; font-size:1.3rem; font-weight:700; color:var(--teal); margin-bottom:20px; text-align:center; line-height:1.4; }
+.q-title { font-family:'Fredoka', sans-serif; font-size:1.3rem; font-weight:700; color:var(--teal); margin-bottom:20px; text-align:center; line-height:1.4; display:flex; align-items:center; justify-content:center; gap:8px; }
 .scramble-hint {
   background: linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%);
   border-left:5px solid var(--mint); padding:16px 20px; border-radius:14px;
@@ -198,11 +198,11 @@ body {
 .form-card .input-label { margin-bottom:8px; }
 .form-card.past .input-label { color:#006064; }
 .form-card.pp .input-label { color:#4a148c; }
-.match-instructions { text-align:center; font-size:1rem; color:var(--text-dark); margin-bottom:20px; background:#e8f5e9; padding:12px; border-radius:12px; }
+.match-instructions { text-align:center; font-size:1rem; color:var(--text-dark); margin-bottom:20px; background:#e8f5e9; padding:12px; border-radius:12px; display:flex; justify-content:center; align-items:center; gap:8px; }
 .match-instructions i { color:var(--mint); }
 .matching-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .match-column { display:flex; flex-direction:column; gap:12px; }
-.match-column-title { text-align:center; font-family:'Fredoka',sans-serif; font-size:1rem; font-weight:700; color:var(--teal); padding:8px; background:#f0f4f3; border-radius:10px; margin-bottom:5px; }
+.match-column-title { text-align:center; font-family:'Fredoka',sans-serif; font-size:1rem; font-weight:700; color:var(--teal); padding:8px; background:#f0f4f3; border-radius:10px; margin-bottom:5px; display:flex; align-items:center; justify-content:center; gap:6px; }
 .match-card {
   padding:14px 16px; border-radius:14px; border:3px solid #e0e8e6;
   background:#fff; cursor:pointer; transition:all .3s;
@@ -215,14 +215,14 @@ body {
 .match-card:hover:not(.locked) { transform:translateY(-2px); box-shadow:0 6px 15px rgba(0,0,0,.1); }
 .match-card.selected { transform:scale(1.05); box-shadow:0 0 0 4px var(--yellow), 0 6px 20px rgba(0,0,0,.15); }
 .match-card.locked { cursor:not-allowed; color:#fff !important; border-color:transparent !important; }
-.match-card.locked.correct::after { content:'âœ“'; margin-left:8px; font-weight:900; }
+.match-card.locked.correct::after { content:'\2713'; margin-left:8px; font-weight:900; }
 .match-card.locked.wrong { opacity:.7; }
-.match-card.locked.wrong::after { content:'âœ—'; margin-left:8px; font-weight:900; }
+.match-card.locked.wrong::after { content:'\2717'; margin-left:8px; font-weight:900; }
 .match-card.timeout { background:#bdc3c7 !important; color:#555 !important; }
 .match-progress { text-align:center; margin-top:20px; font-size:1rem; font-weight:700; color:var(--teal); }
 .q-footer { margin-top:25px; }
 .result-screen { text-align:center; padding:20px 0; }
-.result-emoji { font-size:6rem; margin-bottom:10px; animation: celebrate 1s ease-in-out infinite; }
+.result-icon { font-size:6rem; margin-bottom:10px; animation: celebrate 1s ease-in-out infinite; color: var(--yellow); }
 @keyframes celebrate { 0%,100% { transform:scale(1) rotate(0); } 25% { transform:scale(1.1) rotate(-10deg); } 75% { transform:scale(1.1) rotate(10deg); } }
 .result-label { font-family:'Fredoka',sans-serif; font-size:1.3rem; font-weight:700; color:var(--teal); margin-bottom:10px; }
 .score-big {
@@ -232,23 +232,24 @@ body {
   background-clip:text; line-height:1; margin-bottom:10px;
 }
 .score-big small { font-size:1.8rem; color:#a0aec0; -webkit-text-fill-color:#a0aec0; }
-.result-message { padding:20px; border-radius:16px; margin:20px 0; font-size:1.1rem; font-weight:600; line-height:1.5; }
+.result-message { padding:20px; border-radius:16px; margin:20px 0; font-size:1.1rem; font-weight:600; line-height:1.5; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
 .result-message.excellent { background: linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%); color:#1b5e20; border:3px solid #4caf50; }
 .result-message.good { background: linear-gradient(135deg,#fff8e1 0%,#ffecb3 100%); color:#e65100; border:3px solid var(--orange); }
 .result-message.average { background: linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); color:#0d47a1; border:3px solid #2196f3; }
 .result-message.poor { background: linear-gradient(135deg,#ffebee 0%,#ffcdd2 100%); color:#b71c1c; border:3px solid var(--red); }
-.result-message i { font-size:1.5rem; margin-right:8px; }
+.result-message i { font-size:1.5rem; }
 .cheat-notice {
   background: linear-gradient(135deg,#ffe0b2 0%,#ffcc80 100%);
   border:3px solid #e65100; color:#4e2a00;
   padding:14px 18px; border-radius:14px; margin-bottom:15px;
   font-size:.95rem; font-weight:600;
+  display:flex; align-items:center; justify-content:center; gap:8px;
 }
-.submit-status { margin-top:20px; padding:14px; border-radius:12px; font-size:.95rem; font-weight:700; }
+.submit-status { margin-top:20px; padding:14px; border-radius:12px; font-size:.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; }
 .submit-status.loading { background:#e3f2fd; color:#1565c0; }
 .submit-status.success { background:#e8f5e9; color:#2e7d32; }
 .submit-status.error { background:#ffebee; color:#c62828; }
-.confetti { position:fixed; top:-20px; pointer-events:none; z-index:9999; animation: fall linear forwards; }
+.confetti { position:fixed; top:-20px; pointer-events:none; z-index:9999; animation: fall linear forwards; display:flex; align-items:center; justify-content:center; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity:0; } }
 .warning-overlay {
   position:fixed; inset:0; background:rgba(0,0,0,0.85);
@@ -263,7 +264,7 @@ body {
   animation: popIn .4s cubic-bezier(.68,-.55,.265,1.55);
   border-top:8px solid var(--red);
 }
-.warning-icon { font-size:4rem; margin-bottom:10px; animation: shake .6s; }
+.warning-icon { font-size:4rem; color: var(--orange); margin-bottom:10px; animation: shake .6s; }
 @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-10px);} 75%{transform:translateX(10px);} }
 .warning-content h2 { font-family:'Fredoka'; color:var(--red); font-size:1.8rem; margin-bottom:10px; }
 .warning-content p { color:var(--text-dark); font-size:1rem; margin-bottom:20px; line-height:1.5; }
@@ -284,7 +285,7 @@ body {
   border-top:8px solid var(--red);
   animation: popIn .4s cubic-bezier(.68,-.55,.265,1.55);
 }
-.ended-icon { font-size:5rem; margin-bottom:15px; }
+.ended-icon { font-size:5rem; color: var(--red); margin-bottom:15px; }
 .ended-content h2 { font-family:'Fredoka'; color:var(--red); font-size:1.6rem; margin-bottom:15px; }
 .ended-content p { color:var(--text-dark); font-size:1rem; margin-bottom:20px; line-height:1.5; }
 @media (max-width:600px) {
@@ -298,28 +299,35 @@ body {
   .match-card { padding:10px; font-size:.85rem; min-height:55px; line-height:1.2; }
   .match-column-title { font-size:.85rem; padding:6px; }
   .score-big { font-size:3.5rem; }
-  .result-emoji { font-size:4rem; }
+  .result-icon { font-size:4rem; }
   .timer-display { font-size:1rem; padding:8px 14px; min-width:80px; }
 }
 </style>
 </head>
 <body>
 
-<span class="bg-decoration" style="top:10%; left:5%;">ðŸ“š</span>
-<span class="bg-decoration" style="top:20%; right:8%; animation-delay:1s;">âœï¸</span>
-<span class="bg-decoration" style="bottom:15%; left:8%; animation-delay:2s;">â­</span>
-<span class="bg-decoration" style="bottom:25%; right:5%; animation-delay:3s;">ðŸŽ¨</span>
-<span class="bg-decoration" style="top:60%; left:3%; animation-delay:1.5s;">ðŸŒŸ</span>
+<!-- أيقونات الخلفية المتحركة -->
+<i class="fas fa-book bg-decoration" style="top:10%; left:5%; color: var(--teal);"></i>
+<i class="fas fa-pencil-alt bg-decoration" style="top:20%; right:8%; animation-delay:1s; color: var(--coral);"></i>
+<i class="fas fa-star bg-decoration" style="bottom:15%; left:8%; animation-delay:2s; color: var(--yellow);"></i>
+<i class="fas fa-palette bg-decoration" style="bottom:25%; right:5%; animation-delay:3s; color: var(--purple);"></i>
+<i class="fas fa-star bg-decoration" style="top:60%; left:3%; animation-delay:1.5s; color: var(--orange);"></i>
 
 <div class="app-container">
   <header class="app-header">
-    <div class="header-title"><span>ðŸ“</span> Unit 3 Dictation Test</div>
-    <div class="header-subtitle">ðŸŒŸ <strong>Third Event</strong> | Grade 5</div>
-    <div class="header-credit">âœ¨ Prepared by Mr. Ahmed Gomaa âœ¨</div>
+    <div class="header-title">
+      <i class="fas fa-book-open" style="color: var(--yellow);"></i> Unit 3 Dictation Test
+    </div>
+    <div class="header-subtitle">
+      <i class="fas fa-star"></i> <strong>Third Event</strong> | Grade 5
+    </div>
+    <div class="header-credit">
+      <i class="fas fa-magic"></i> Prepared by Mr. Ahmed Gomaa <i class="fas fa-magic"></i>
+    </div>
   </header>
 
   <div class="screen active" id="startScreen">
-    <div class="start-emoji">ðŸŽ¯</div>
+    <div class="start-icon"><i class="fas fa-bullseye"></i></div>
     <h2 class="start-title">Ready to test your skills?</h2>
     <div class="form-group">
       <label for="studentName"><i class="fas fa-user"></i> Your Full Name</label>
@@ -337,13 +345,13 @@ body {
     <div class="notice-box">
       <i class="fas fa-shield-alt"></i>
       <div>
-        <strong>Anti-Cheating Rules â€” Read Carefully!</strong>
+        <strong>Anti-Cheating Rules — Read Carefully!</strong>
         <ul>
-          <li>â±ï¸ <strong>40 seconds</strong> for typing questions, <strong>30 seconds</strong> for matching.</li>
-          <li>ðŸ”’ Test opens in <strong>fullscreen</strong>. Leaving it counts as a violation.</li>
-          <li>ðŸš¨ <strong>2 warnings</strong> only â€” 3rd time = test ends automatically.</li>
-          <li>âœ‹ No copy, paste, or right-click allowed.</li>
-          <li>ðŸŽ¯ You can take this test <strong>ONLY ONCE</strong>. Max score: <strong>10</strong>.</li>
+          <li><i class="fas fa-clock"></i> <strong>40 seconds</strong> for typing, <strong>30 seconds</strong> for matching.</li>
+          <li><i class="fas fa-lock"></i> Test opens in <strong>fullscreen</strong>. Leaving it is a violation.</li>
+          <li><i class="fas fa-exclamation-triangle"></i> <strong>2 warnings</strong> only — 3rd time = test ends.</li>
+          <li><i class="fas fa-hand-paper"></i> No copy, paste, or right-click allowed.</li>
+          <li><i class="fas fa-check-circle"></i> You can take this test <strong>ONLY ONCE</strong>. Max score: <strong>10</strong>.</li>
         </ul>
       </div>
     </div>
@@ -354,10 +362,10 @@ body {
 
   <div class="screen" id="quizScreen">
     <div class="progress-container">
-      <div class="part-dot active" data-part="A">ðŸ”¤</div>
-      <div class="part-dot" data-part="B">â†”ï¸</div>
-      <div class="part-dot" data-part="C">ðŸ“š</div>
-      <div class="part-dot" data-part="D">ðŸ”—</div>
+      <div class="part-dot active" data-part="A"><i class="fas fa-spell-check"></i></div>
+      <div class="part-dot" data-part="B"><i class="fas fa-exchange-alt"></i></div>
+      <div class="part-dot" data-part="C"><i class="fas fa-book"></i></div>
+      <div class="part-dot" data-part="D"><i class="fas fa-link"></i></div>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     <div class="q-meta">
@@ -366,7 +374,7 @@ body {
         <i class="fas fa-hourglass-half"></i>
         <span id="timerText">40</span>s
       </div>
-      <div class="q-part-label" id="qPartLabel">ðŸ”¤ Scramble</div>
+      <div class="q-part-label" id="qPartLabel"><i class="fas fa-spell-check"></i> Scramble</div>
     </div>
     <div class="q-content" id="qContent"></div>
     <div class="q-footer">
@@ -376,32 +384,32 @@ body {
 
   <div class="screen" id="matchingScreen">
     <div class="progress-container">
-      <div class="part-dot done">ðŸ”¤</div>
-      <div class="part-dot done">â†”ï¸</div>
-      <div class="part-dot done">ðŸ“š</div>
-      <div class="part-dot active">ðŸ”—</div>
+      <div class="part-dot done"><i class="fas fa-spell-check"></i></div>
+      <div class="part-dot done"><i class="fas fa-exchange-alt"></i></div>
+      <div class="part-dot done"><i class="fas fa-book"></i></div>
+      <div class="part-dot active"><i class="fas fa-link"></i></div>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="matchProgressFill" style="width:75%"></div></div>
     <div class="q-meta">
-      <div class="q-counter">Final Part ðŸ”—</div>
+      <div class="q-counter">Final Part <i class="fas fa-link"></i></div>
       <div class="timer-display" id="matchTimerDisplay">
         <i class="fas fa-hourglass-half"></i>
         <span id="matchTimerText">30</span>s
       </div>
-      <div class="q-part-label">ðŸ”— Matching</div>
+      <div class="q-part-label"><i class="fas fa-link"></i> Matching</div>
     </div>
     <div class="q-content">
-      <h3 class="q-title">Match each word to its meaning! ðŸŽ¯</h3>
+      <h3 class="q-title">Match each word to its meaning! <i class="fas fa-bullseye" style="color:var(--coral);"></i></h3>
       <div class="match-instructions">
         <i class="fas fa-hand-pointer"></i> Tap a <strong>word</strong>, then tap its <strong>meaning</strong>
       </div>
       <div class="matching-grid">
         <div>
-          <div class="match-column-title">ðŸ“ Words</div>
+          <div class="match-column-title"><i class="fas fa-list"></i> Words</div>
           <div class="match-column" id="wordsColumn"></div>
         </div>
         <div>
-          <div class="match-column-title">ðŸ’¡ Meanings</div>
+          <div class="match-column-title"><i class="fas fa-lightbulb"></i> Meanings</div>
           <div class="match-column" id="defsColumn"></div>
         </div>
       </div>
@@ -416,7 +424,7 @@ body {
 
   <div class="screen" id="resultScreen">
     <div class="result-screen">
-      <div class="result-emoji" id="resultEmoji">ðŸŽ‰</div>
+      <div class="result-icon" id="resultIcon"><i class="fas fa-trophy"></i></div>
       <div class="result-label">YOUR FINAL SCORE</div>
       <div class="score-big" id="scoreBig">0<small>/10</small></div>
       <div id="cheatNotice"></div>
@@ -430,7 +438,7 @@ body {
 
 <div class="warning-overlay" id="warningOverlay">
   <div class="warning-content">
-    <div class="warning-icon">âš ï¸</div>
+    <div class="warning-icon"><i class="fas fa-exclamation-triangle"></i></div>
     <h2 id="warningTitle">Warning!</h2>
     <div class="warning-count" id="warningCount">Warning 1 of 2</div>
     <p id="warningText">You left the test page! This is not allowed.<br>If you do it again, your test will be ended immediately.</p>
@@ -440,7 +448,7 @@ body {
 
 <div class="ended-overlay" id="endedOverlay">
   <div class="ended-content">
-    <div class="ended-icon">ðŸš«</div>
+    <div class="ended-icon"><i class="fas fa-ban"></i></div>
     <h2>Test Ended!</h2>
     <p>You left the test page <strong>3 times</strong>.<br>Your test has been ended automatically.</p>
     <button class="btn" id="endedOkBtn"><i class="fas fa-eye"></i> See My Result</button>
@@ -450,19 +458,18 @@ body {
 <script>
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbylkPTZ022cZ1JiKr_58Ufswl5Xj248eLphTLE57CpDlAysqONg0vTdDotYbk--Pvm_/exec';
 
-// â”€â”€ TIMING (seconds) â”€â”€
 const TIMING = {
-  scramble: 40,   // typing (1 word)
-  synant:   40,   // typing (2 words)
-  verb:     40,   // typing (2 words)
-  matching: 30    // tap per pair
+  scramble: 40,
+  synant:   40,
+  verb:     40,
+  matching: 30
 };
 
 const PART_INFO = {
-  A: { label: 'ðŸ”¤ Scramble' },
-  B: { label: 'â†”ï¸ Synonyms & Antonyms' },
-  C: { label: 'ðŸ“š Verb Forms' },
-  D: { label: 'ðŸ”— Matching' }
+  A: { label: '<i class="fas fa-spell-check"></i> Scramble' },
+  B: { label: '<i class="fas fa-exchange-alt"></i> Synonyms & Antonyms' },
+  C: { label: '<i class="fas fa-book"></i> Verb Forms' },
+  D: { label: '<i class="fas fa-link"></i> Matching' }
 };
 
 const QUESTIONS = [
@@ -519,7 +526,7 @@ const wordsColumn = document.getElementById('wordsColumn');
 const defsColumn = document.getElementById('defsColumn');
 const matchProgress = document.getElementById('matchProgress');
 const scoreBig = document.getElementById('scoreBig');
-const resultEmoji = document.getElementById('resultEmoji');
+const resultIcon = document.getElementById('resultIcon');
 const resultMessage = document.getElementById('resultMessage');
 const submitStatus = document.getElementById('submitStatus');
 const partDots = document.querySelectorAll('.part-dot');
@@ -572,8 +579,6 @@ async function isNameTakenServer(name) {
   return false;
 }
 
-// â”€â”€ SCORE FORMATTER (no rounding bugs) â”€â”€
-// units is 0..40 (each 1 unit = 0.25 points)
 function formatScore(units) {
   const whole = Math.floor(units / 4);
   const frac = units % 4;
@@ -600,7 +605,6 @@ async function enterFullscreen() {
   } catch(e) { console.warn('Fullscreen blocked:', e); }
 }
 
-// â”€â”€ TIMER â”€â”€
 function startTimer(seconds, mode) {
   stopTimer();
   state.timerDuration = seconds * 1000;
@@ -634,7 +638,6 @@ function stopTimer() {
   if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
 }
 
-// â”€â”€ ANTI-CHEAT â”€â”€
 function handleViolation(source) {
   if (state.testEnded) return;
   if (source === 'tab') state.tabExits++;
@@ -650,10 +653,10 @@ function handleViolation(source) {
 function showWarning(n) {
   warningCount.textContent = `Warning ${n} of 2`;
   if (n === 1) {
-    warningTitle.textContent = 'Warning!';
+    warningTitle.innerHTML = 'Warning!';
     warningText.innerHTML = 'You left the test page! This is <strong>not allowed</strong>.<br>If you do it <strong>again</strong>, your test will be ended immediately.';
   } else {
-    warningTitle.textContent = 'âš ï¸ Final Warning!';
+    warningTitle.innerHTML = 'Final Warning!';
     warningText.innerHTML = '<strong>This is your LAST warning!</strong><br>If you leave the page one more time, your test will be ended and your current score will be saved.';
   }
   warningOverlay.classList.add('show');
@@ -692,14 +695,13 @@ document.addEventListener('cut', e => e.preventDefault());
 document.addEventListener('paste', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
 
-// â”€â”€ START â”€â”€
 startBtn.addEventListener('click', async () => {
   const name = document.getElementById('studentName').value.trim();
   const cls = document.getElementById('studentClass').value;
-  if (name.length < 3) { alert('âš ï¸ Please enter your full name (at least 3 characters).'); return; }
-  if (!cls) { alert('âš ï¸ Please choose your class.'); return; }
+  if (name.length < 3) { alert('Please enter your full name (at least 3 characters).'); return; }
+  if (!cls) { alert('Please choose your class.'); return; }
   if (isNameTakenLocal(name)) {
-    alert('âŒ This name has already taken the test on this device.\nYou can only take it ONCE.');
+    alert('This name has already taken the test on this device.\nYou can only take it ONCE.');
     return;
   }
   await enterFullscreen();
@@ -709,7 +711,7 @@ startBtn.addEventListener('click', async () => {
   startBtn.disabled = false;
   startBtn.innerHTML = '<i class="fas fa-play-circle"></i> Start the Test!';
   if (taken) {
-    alert('âŒ This name has already taken the test.\nEach student can take it only ONCE.');
+    alert('This name has already taken the test.\nEach student can take it only ONCE.');
     return;
   }
 
@@ -742,7 +744,7 @@ function renderQuestion() {
   const q = QUESTIONS[state.currentIndex];
   const total = QUESTIONS.length;
   qCounter.textContent = `Question ${state.currentIndex+1} of ${total}`;
-  qPartLabel.textContent = PART_INFO[q.part].label;
+  qPartLabel.innerHTML = PART_INFO[q.part].label;
   setPartDots(q.part);
   progressFill.style.width = `${(state.currentIndex/total)*100}%`;
 
@@ -750,13 +752,13 @@ function renderQuestion() {
   if (q.type === 'scramble') {
     const letters = q.scrambled.split('').map(l => `<div class="letter-card">${l}</div>`).join('');
     html = `
-      <h3 class="q-title">Unscramble the word from the letters! ðŸ”¤</h3>
-      <div class="scramble-hint">ðŸ’¡ <strong>Clue:</strong> ${q.definition}</div>
+      <h3 class="q-title">Unscramble the word from the letters! <i class="fas fa-spell-check" style="color:var(--coral);"></i></h3>
+      <div class="scramble-hint"><i class="fas fa-lightbulb" style="color:#f39c12;"></i> <strong>Clue:</strong> ${q.definition}</div>
       <div class="letter-cards">${letters}</div>
       <input type="text" class="answer-input" id="answerInput" placeholder="Type the word..." autocomplete="off" spellcheck="false">`;
   } else if (q.type === 'synant') {
     html = `
-      <h3 class="q-title">Find a synonym and an antonym ðŸŽ¯</h3>
+      <h3 class="q-title">Find a synonym and an antonym <i class="fas fa-bullseye" style="color:var(--coral);"></i></h3>
       <div class="word-display"><span class="the-word">${q.word}</span></div>
       <div class="two-inputs">
         <div class="input-card syn">
@@ -770,7 +772,7 @@ function renderQuestion() {
       </div>`;
   } else if (q.type === 'verb') {
     html = `
-      <h3 class="q-title">Write the Past Simple and Past Participle âœï¸</h3>
+      <h3 class="q-title">Write the Past Simple and Past Participle <i class="fas fa-pen" style="color:var(--coral);"></i></h3>
       <div class="verb-display"><span class="verb-word">${q.base}</span></div>
       <div class="form-card past">
         <div class="input-label"><i class="fas fa-clock"></i> Past Simple (2nd form)</div>
@@ -809,20 +811,20 @@ function submitCurrentQuestion(gradeIt) {
     const el = document.getElementById('answerInput');
     const val = normalize(el ? el.value : '');
     const accepted = (q.aliases || [q.answer]).map(normalize);
-    if (gradeIt && accepted.includes(val)) state.totalUnits += 2;  // 0.5 point
+    if (gradeIt && accepted.includes(val)) state.totalUnits += 2;
   } else if (q.type === 'synant') {
     const syn = normalize((document.getElementById('synInput')||{}).value || '');
     const ant = normalize((document.getElementById('antInput')||{}).value || '');
     if (gradeIt) {
-      if (q.syn.map(normalize).includes(syn)) state.totalUnits += 1;  // 0.25 point
-      if (q.ant.map(normalize).includes(ant)) state.totalUnits += 1;  // 0.25 point
+      if (q.syn.map(normalize).includes(syn)) state.totalUnits += 1;
+      if (q.ant.map(normalize).includes(ant)) state.totalUnits += 1;
     }
   } else if (q.type === 'verb') {
     const past = normalize((document.getElementById('pastInput')||{}).value || '');
     const pp = normalize((document.getElementById('ppInput')||{}).value || '');
     if (gradeIt) {
-      if (q.past.map(normalize).includes(past)) state.totalUnits += 1;  // 0.25 point
-      if (q.pp.map(normalize).includes(pp)) state.totalUnits += 1;      // 0.25 point
+      if (q.past.map(normalize).includes(past)) state.totalUnits += 1;
+      if (q.pp.map(normalize).includes(pp)) state.totalUnits += 1;
     }
   }
   state.currentIndex++;
@@ -839,7 +841,6 @@ function onQuestionTimeUp() {
   submitCurrentQuestion(false);
 }
 
-// â”€â”€ MATCHING â”€â”€
 function setupMatching() {
   if (state.testEnded) return;
   const words = MATCHING_PAIRS.map(p => p.word);
@@ -883,7 +884,7 @@ function onDefClick(el) {
   });
   if (isCorrect) {
     word.classList.add('correct'); el.classList.add('correct');
-    state.totalUnits += 2;  // 0.5 point
+    state.totalUnits += 2;
   } else {
     word.classList.add('wrong'); el.classList.add('wrong');
   }
@@ -909,7 +910,7 @@ function onMatchingTimeUp() {
   if (!word) return;
   word.classList.add('locked','wrong','timeout');
   word.classList.remove('selected');
-  word.textContent = word.dataset.word + ' â°';
+  word.innerHTML = word.dataset.word + ' <i class="fas fa-clock"></i>';
   state.selectedWord = null;
   state.matchedCount++;
   updateMatchProgress();
@@ -929,7 +930,6 @@ function onMatchingTimeUp() {
 
 finishBtn.addEventListener('click', () => finishQuiz(false));
 
-// â”€â”€ FINISH â”€â”€
 function finishQuiz(wasCheating) {
   stopTimer();
   state.testEnded = true;
@@ -940,39 +940,38 @@ function finishQuiz(wasCheating) {
   progressFill.style.width = '100%';
   partDots.forEach(d => { d.classList.remove('active'); d.classList.add('done'); });
 
-  // âš ï¸ CAP units at 40 (max). No rounding â€” exact quarter points.
   const safeUnits = Math.min(state.totalUnits, 40);
-  const finalScore = safeUnits / 4;   // 0, 0.25, 0.5, ..., 10 â€” always exact
+  const finalScore = safeUnits / 4;
   const display = formatScore(safeUnits);
   scoreBig.innerHTML = `${display}<small>/10</small>`;
 
   if (state.tabExits > 0 || state.fsExits > 0) {
     cheatNotice.innerHTML = `<div class="cheat-notice">
-      ðŸš¨ <strong>Note:</strong> You left the test page <strong>${state.warnings}</strong> time(s) during the test.
+      <i class="fas fa-exclamation-triangle"></i> <strong>Note:</strong> You left the test page <strong>${state.warnings}</strong> time(s) during the test.
       Your teacher will be notified.
     </div>`;
   } else {
     cheatNotice.innerHTML = '';
   }
 
-  let emoji, cls, msg;
+  let iconHtml, cls, msg;
   if (wasCheating) {
-    emoji = 'ðŸš«'; cls = 'poor';
+    iconHtml = '<i class="fas fa-ban" style="color:var(--red);"></i>'; cls = 'poor';
     msg = '<i class="fas fa-exclamation-triangle"></i> Your test was ended because you left the page 3 times. Your current score has been saved.';
   } else if (finalScore >= 9) {
-    emoji = 'ðŸ†'; cls = 'excellent';
-    msg = '<i class="fas fa-star"></i> Outstanding! You are a spelling champion! ðŸŒŸ Amazing work!';
+    iconHtml = '<i class="fas fa-trophy" style="color:#FFD700;"></i>'; cls = 'excellent';
+    msg = '<i class="fas fa-star" style="color:#FFD700;"></i> Outstanding! You are a spelling champion! <i class="fas fa-star" style="color:#FFD700;"></i> Amazing work!';
   } else if (finalScore >= 7) {
-    emoji = 'ðŸŽ‰'; cls = 'good';
-    msg = '<i class="fas fa-thumbs-up"></i> Great job! You did really well! Keep up the good work! ðŸ‘';
+    iconHtml = '<i class="fas fa-glass-cheers" style="color:var(--coral);"></i>'; cls = 'good';
+    msg = '<i class="fas fa-thumbs-up"></i> Great job! You did really well! Keep up the good work! <i class="fas fa-clap"></i>';
   } else if (finalScore >= 5) {
-    emoji = 'ðŸ‘'; cls = 'average';
-    msg = '<i class="fas fa-smile"></i> Good effort! Review the vocabulary and practice a bit more. You can do it! ðŸ’ª';
+    iconHtml = '<i class="fas fa-thumbs-up" style="color:var(--teal);"></i>'; cls = 'average';
+    msg = '<i class="fas fa-smile"></i> Good effort! Review the vocabulary and practice a bit more. You can do it! <i class="fas fa-dumbbell"></i>';
   } else {
-    emoji = 'ðŸ“š'; cls = 'poor';
-    msg = '<i class="fas fa-book"></i> Keep practicing! Review the Unit 3 vocabulary carefully and try again next time. ðŸŒ±';
+    iconHtml = '<i class="fas fa-book" style="color:#7f8c8d;"></i>'; cls = 'poor';
+    msg = '<i class="fas fa-book-open"></i> Keep practicing! Review the Unit 3 vocabulary carefully and try again next time. <i class="fas fa-seedling"></i>';
   }
-  resultEmoji.textContent = emoji;
+  resultIcon.innerHTML = iconHtml;
   resultMessage.className = 'result-message ' + cls;
   resultMessage.innerHTML = msg;
 
@@ -999,7 +998,7 @@ async function submitResult(score) {
       body: JSON.stringify(payload)
     });
     submitStatus.className = 'submit-status success';
-    submitStatus.innerHTML = '<i class="fas fa-check-circle"></i> Your result has been saved successfully! âœ“';
+    submitStatus.innerHTML = '<i class="fas fa-check-circle"></i> Your result has been saved successfully!';
   } catch (err) {
     submitStatus.className = 'submit-status error';
     submitStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not save result. Please contact your teacher.';
@@ -1008,14 +1007,15 @@ async function submitResult(score) {
 
 function launchConfetti() {
   const colors = ['#FF6B6B','#4ECDC4','#FFD93D','#A78BFA','#FF9F43','#0b525b'];
-  const emojis = ['ðŸŽ‰','â­','ðŸŒŸ','âœ¨','ðŸŽŠ','ðŸ†'];
+  const icons = ['fa-star','fa-trophy','fa-certificate','fa-award'];
   for (let i=0; i<80; i++) {
     setTimeout(() => {
       const c = document.createElement('div');
       c.className = 'confetti';
       if (Math.random() > .5) {
-        c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-        c.style.fontSize = (15 + Math.random()*15) + 'px';
+        const ic = icons[Math.floor(Math.random()*icons.length)];
+        const col = colors[Math.floor(Math.random()*colors.length)];
+        c.innerHTML = `<i class="fas ${ic}" style="color:${col}; font-size:${15+Math.random()*15}px;"></i>`;
       } else {
         c.style.width = (8 + Math.random()*8) + 'px';
         c.style.height = (8 + Math.random()*8) + 'px';
