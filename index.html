@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 Dictation Test | Third Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; user-select:none; -webkit-user-select:none; }
+input, select, textarea { user-select:text; -webkit-user-select:text; }
+:root {
+  --coral:#e07a5f; --coral-dark:#c96248;
+  --teal:#0b525b; --teal-light:#2a9d8f;
+  --yellow:#ffd93d; --orange:#ff9f43;
+  --purple:#a78bfa; --red:#ff6b6b; --mint:#4ecdc4;
+  --cream:#fffbf0; --text-dark:#2c3e50;
+}
+html, body {
+  font-family:'Nunito', -apple-system, 'Segoe UI', sans-serif;
+  color:var(--text-dark); overflow-x:hidden;
+}
+body {
+  background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 50%, #FFF9C4 100%);
+  background-attachment: fixed;
+  min-height:100vh; padding:20px 15px;
+  display:flex; justify-content:center; align-items:flex-start;
+  position:relative;
+}
+.bg-decoration {
+  position:fixed; font-size:3rem; opacity:.15;
+  pointer-events:none; z-index:0;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+.app-container {
+  max-width:800px; width:100%; background:#fff;
+  border-radius:30px; box-shadow:0 25px 50px -12px rgba(44,62,80,.25);
+  overflow:hidden; position:relative; z-index:1;
+  animation: popIn .6s cubic-bezier(.68,-.55,.265,1.55);
+}
+@keyframes popIn { 0% { opacity:0; transform:scale(.85); } 100% { opacity:1; transform:scale(1); } }
+.app-header {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+  padding:25px 30px; color:#fff; text-align:center;
+  position:relative; overflow:hidden;
+}
+.app-header::before { content:'âœ¨'; position:absolute; top:10px; left:20px; font-size:2rem; animation: sparkle 2s ease-in-out infinite; }
+.app-header::after { content:'ðŸŒŸ'; position:absolute; bottom:10px; right:20px; font-size:2rem; animation: sparkle 2s ease-in-out infinite 1s; }
+@keyframes sparkle { 0%,100% { opacity:.5; transform:scale(1); } 50% { opacity:1; transform:scale(1.3); } }
+.header-title { font-family:'Fredoka', sans-serif; font-size:1.6rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:10px; }
+.header-subtitle { font-size:1rem; color:rgba(255,255,255,.9); margin-bottom:4px; }
+.header-subtitle strong { color: var(--yellow); }
+.header-credit { font-size:.85rem; color:rgba(255,255,255,.8); font-style:italic; margin-top:6px; }
+.screen { display:none; padding:30px; }
+.screen.active { display:block; animation: slideIn .5s ease; }
+@keyframes slideIn { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+.start-emoji { font-size:4rem; text-align:center; margin-bottom:10px; animation: wiggle 2s ease-in-out infinite; }
+@keyframes wiggle { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.start-title { text-align:center; font-family:'Fredoka', sans-serif; font-size:1.5rem; color:var(--teal); margin-bottom:25px; }
+.form-group { margin-bottom:18px; }
+.form-group label { display:block; font-weight:700; color:var(--teal); margin-bottom:8px; font-size:1rem; }
+.form-group label i { color:var(--coral); margin-right:6px; }
+.form-group input, .form-group select {
+  width:100%; padding:14px 18px; border:3px solid #e0e8e6; border-radius:16px;
+  font-size:1rem; font-family:inherit; font-weight:600; color:var(--text-dark);
+  background:var(--cream); transition:all .3s;
+}
+.form-group input:focus, .form-group select:focus {
+  outline:none; border-color:var(--coral); background:#fff;
+  box-shadow:0 0 0 5px rgba(224,122,95,.15);
+}
+.notice-box {
+  background: linear-gradient(135deg,#fff5e6 0%,#ffe4cc 100%);
+  border-left:5px solid var(--orange); padding:16px 18px; border-radius:14px;
+  margin:22px 0; font-size:.95rem; color:#7a4a1a;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.notice-box i { color:var(--orange); font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+.notice-box strong { display:block; margin-bottom:4px; color:#5a3510; }
+.notice-box ul { margin-top:8px; padding-left:20px; font-size:.9rem; }
+.notice-box li { margin-bottom:3px; }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; padding:16px 28px; border:none; border-radius:16px;
+  font-family:'Fredoka','Nunito',sans-serif; font-size:1.1rem; font-weight:700;
+  cursor:pointer; transition:all .3s; color:#fff;
+  background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+  box-shadow: 0 8px 20px -4px rgba(224,122,95,.5);
+}
+.btn:hover:not(:disabled) { transform:translateY(-3px); box-shadow:0 12px 25px -4px rgba(224,122,95,.6); }
+.btn:disabled { opacity:.6; cursor:not-allowed; }
+.btn-secondary { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%); box-shadow: 0 8px 20px -4px rgba(11,82,91,.4); }
+.btn-start { margin-top:10px; font-size:1.2rem; padding:18px 28px; }
+.progress-container { display:flex; gap:8px; margin-bottom:25px; justify-content:center; }
+.part-dot {
+  width:40px; height:40px; border-radius:50%; background:#e0e8e6;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; transition:all .4s; border:3px solid transparent; opacity:.5;
+}
+.part-dot.active { background: linear-gradient(135deg, var(--coral), var(--orange)); border-color: var(--coral-dark); transform:scale(1.15); box-shadow:0 5px 15px rgba(224,122,95,.4); opacity:1; }
+.part-dot.done { background: var(--mint); opacity:1; }
+.progress-bar { height:12px; background:#e0e8e6; border-radius:20px; overflow:hidden; margin-bottom:20px; }
+.progress-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--coral) 0%, var(--orange) 50%, var(--yellow) 100%);
+  border-radius:20px; transition: width .6s cubic-bezier(.68,-.55,.265,1.55); width:0%;
+}
+.q-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+.q-counter { font-weight:700; color:var(--text-dark); font-size:1rem; }
+.q-part-label {
+  background: linear-gradient(135deg, var(--purple), var(--coral));
+  color:#fff; padding:6px 14px; border-radius:20px;
+  font-size:.85rem; font-weight:700;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.timer-display {
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color:#fff; padding:10px 20px; border-radius:25px;
+  font-weight:800; font-size:1.15rem;
+  display:flex; align-items:center; gap:8px;
+  min-width:100px; justify-content:center;
+  transition:all .3s; box-shadow:0 5px 15px rgba(11,82,91,.3);
+  font-family:'Fredoka', sans-serif;
+}
+.timer-display.warning {
+  background: linear-gradient(135deg, var(--orange), #f39c12);
+  animation: pulseTimer .8s infinite;
+  box-shadow:0 5px 15px rgba(243,156,18,.5);
+}
+.timer-display.danger {
+  background: linear-gradient(135deg, var(--red), #c0392b);
+  animation: pulseTimer .5s infinite;
+  box-shadow:0 5px 15px rgba(255,107,107,.6);
+}
+@keyframes pulseTimer { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
+.q-content { margin-bottom:30px; }
+.q-title { font-family:'Fredoka', sans-serif; font-size:1.3rem; font-weight:700; color:var(--teal); margin-bottom:20px; text-align:center; line-height:1.4; }
+.scramble-hint {
+  background: linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%);
+  border-left:5px solid var(--mint); padding:16px 20px; border-radius:14px;
+  margin-bottom:20px; text-align:center; font-size:1.05rem; color:#1a5c2e; font-weight:600;
+}
+.scramble-hint strong { color:#0d7a2e; }
+.letter-cards { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:25px 0; }
+.letter-card {
+  width:55px; height:65px;
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+  border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-family:'Fredoka', sans-serif; font-size:1.8rem; font-weight:700;
+  color:var(--text-dark); box-shadow:0 6px 15px rgba(255,159,67,.4);
+  animation: bounceIn .5s ease backwards;
+}
+.letter-card:nth-child(1){animation-delay:.1s}.letter-card:nth-child(2){animation-delay:.2s}
+.letter-card:nth-child(3){animation-delay:.3s}.letter-card:nth-child(4){animation-delay:.4s}
+.letter-card:nth-child(5){animation-delay:.5s}.letter-card:nth-child(6){animation-delay:.6s}
+.letter-card:nth-child(7){animation-delay:.7s}
+@keyframes bounceIn {
+  0% { opacity:0; transform:scale(0) rotate(-180deg); }
+  80% { transform:scale(1.15) rotate(10deg); }
+  100% { opacity:1; transform:scale(1) rotate(0); }
+}
+.answer-input {
+  width:100%; padding:16px 20px; border:3px solid #e0e8e6; border-radius:16px;
+  font-size:1.2rem; font-family:'Nunito',sans-serif; font-weight:700;
+  text-align:center; background:var(--cream); transition:all .3s;
+  color:var(--text-dark); letter-spacing:2px;
+}
+.answer-input:focus { outline:none; border-color:var(--coral); background:#fff; box-shadow:0 0 0 5px rgba(224,122,95,.15); }
+.word-display { text-align:center; margin:20px 0 30px; }
+.word-display .the-word {
+  display:inline-block; font-family:'Fredoka',sans-serif; font-size:2.5rem;
+  font-weight:700; color:var(--teal); padding:15px 40px;
+  background: linear-gradient(135deg,#fff9c4 0%,#ffe082 100%);
+  border-radius:20px; box-shadow:0 8px 20px rgba(255,214,61,.4); border:4px solid var(--yellow);
+}
+.two-inputs { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:20px; }
+.input-card { padding:18px; border-radius:16px; }
+.input-card.syn { background: linear-gradient(135deg,#e8f5e9 0%,#d4edda 100%); border:3px solid var(--mint); }
+.input-card.ant { background: linear-gradient(135deg,#ffebee 0%,#ffcdd2 100%); border:3px solid var(--red); }
+.input-label { font-weight:700; font-size:.95rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.input-card.syn .input-label { color:#1a5c2e; }
+.input-card.ant .input-label { color:#8b1a1a; }
+.input-card .answer-input { background:#fff; padding:12px 16px; font-size:1rem; }
+.verb-display { text-align:center; margin:20px 0 30px; }
+.verb-display .verb-word {
+  display:inline-block; font-family:'Fredoka',sans-serif; font-size:2.5rem;
+  font-weight:700; color:#fff; padding:15px 50px;
+  background: linear-gradient(135deg, var(--purple), #8b5cf6);
+  border-radius:20px; box-shadow:0 8px 20px rgba(167,139,250,.5);
+}
+.form-card { padding:18px; border-radius:16px; margin-bottom:12px; }
+.form-card.past { background: linear-gradient(135deg,#e0f7fa 0%,#b2ebf2 100%); border:3px solid var(--teal-light); }
+.form-card.pp { background: linear-gradient(135deg,#f3e5f5 0%,#e1bee7 100%); border:3px solid #9c27b0; }
+.form-card .input-label { margin-bottom:8px; }
+.form-card.past .input-label { color:#006064; }
+.form-card.pp .input-label { color:#4a148c; }
+.match-instructions { text-align:center; font-size:1rem; color:var(--text-dark); margin-bottom:20px; background:#e8f5e9; padding:12px; border-radius:12px; }
+.match-instructions i { color:var(--mint); }
+.matching-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.match-column { display:flex; flex-direction:column; gap:12px; }
+.match-column-title { text-align:center; font-family:'Fredoka',sans-serif; font-size:1rem; font-weight:700; color:var(--teal); padding:8px; background:#f0f4f3; border-radius:10px; margin-bottom:5px; }
+.match-card {
+  padding:14px 16px; border-radius:14px; border:3px solid #e0e8e6;
+  background:#fff; cursor:pointer; transition:all .3s;
+  font-weight:600; font-size:.95rem; color:var(--text-dark);
+  text-align:center; line-height:1.4; min-height:60px;
+  display:flex; align-items:center; justify-content:center;
+}
+.match-card.word { background: linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); border-color:#2196f3; font-family:'Fredoka',sans-serif; font-size:1rem; font-weight:700; color:#0d47a1; }
+.match-card.def { background: linear-gradient(135deg,#fce4ec 0%,#f8bbd0 100%); border-color:#e91e63; color:#880e4f; }
+.match-card:hover:not(.locked) { transform:translateY(-2px); box-shadow:0 6px 15px rgba(0,0,0,.1); }
+.match-card.selected { transform:scale(1.05); box-shadow:0 0 0 4px var(--yellow), 0 6px 20px rgba(0,0,0,.15); }
+.match-card.locked { cursor:not-allowed; color:#fff !important; border-color:transparent !important; }
+.match-card.locked.correct::after { content:'âœ“'; margin-left:8px; font-weight:900; }
+.match-card.locked.wrong { opacity:.7; }
+.match-card.locked.wrong::after { content:'âœ—'; margin-left:8px; font-weight:900; }
+.match-card.timeout { background:#bdc3c7 !important; color:#555 !important; }
+.match-progress { text-align:center; margin-top:20px; font-size:1rem; font-weight:700; color:var(--teal); }
+.q-footer { margin-top:25px; }
+.result-screen { text-align:center; padding:20px 0; }
+.result-emoji { font-size:6rem; margin-bottom:10px; animation: celebrate 1s ease-in-out infinite; }
+@keyframes celebrate { 0%,100% { transform:scale(1) rotate(0); } 25% { transform:scale(1.1) rotate(-10deg); } 75% { transform:scale(1.1) rotate(10deg); } }
+.result-label { font-family:'Fredoka',sans-serif; font-size:1.3rem; font-weight:700; color:var(--teal); margin-bottom:10px; }
+.score-big {
+  font-family:'Fredoka',sans-serif; font-size:5rem; font-weight:700;
+  background: linear-gradient(135deg, var(--coral), var(--orange));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1; margin-bottom:10px;
+}
+.score-big small { font-size:1.8rem; color:#a0aec0; -webkit-text-fill-color:#a0aec0; }
+.result-message { padding:20px; border-radius:16px; margin:20px 0; font-size:1.1rem; font-weight:600; line-height:1.5; }
+.result-message.excellent { background: linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%); color:#1b5e20; border:3px solid #4caf50; }
+.result-message.good { background: linear-gradient(135deg,#fff8e1 0%,#ffecb3 100%); color:#e65100; border:3px solid var(--orange); }
+.result-message.average { background: linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); color:#0d47a1; border:3px solid #2196f3; }
+.result-message.poor { background: linear-gradient(135deg,#ffebee 0%,#ffcdd2 100%); color:#b71c1c; border:3px solid var(--red); }
+.result-message i { font-size:1.5rem; margin-right:8px; }
+.cheat-notice {
+  background: linear-gradient(135deg,#ffe0b2 0%,#ffcc80 100%);
+  border:3px solid #e65100; color:#4e2a00;
+  padding:14px 18px; border-radius:14px; margin-bottom:15px;
+  font-size:.95rem; font-weight:600;
+}
+.submit-status { margin-top:20px; padding:14px; border-radius:12px; font-size:.95rem; font-weight:700; }
+.submit-status.loading { background:#e3f2fd; color:#1565c0; }
+.submit-status.success { background:#e8f5e9; color:#2e7d32; }
+.submit-status.error { background:#ffebee; color:#c62828; }
+.confetti { position:fixed; top:-20px; pointer-events:none; z-index:9999; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity:0; } }
+.warning-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.85);
+  display:none; align-items:center; justify-content:center;
+  z-index:99999; padding:20px; animation: fadeIn .3s ease;
+}
+.warning-overlay.show { display:flex; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.warning-content {
+  background:#fff; border-radius:24px; padding:30px 25px;
+  max-width:420px; width:100%; text-align:center;
+  animation: popIn .4s cubic-bezier(.68,-.55,.265,1.55);
+  border-top:8px solid var(--red);
+}
+.warning-icon { font-size:4rem; margin-bottom:10px; animation: shake .6s; }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-10px);} 75%{transform:translateX(10px);} }
+.warning-content h2 { font-family:'Fredoka'; color:var(--red); font-size:1.8rem; margin-bottom:10px; }
+.warning-content p { color:var(--text-dark); font-size:1rem; margin-bottom:20px; line-height:1.5; }
+.warning-content .warning-count {
+  background:#ffebee; color:#c62828; padding:8px 16px;
+  border-radius:20px; font-weight:700; font-size:.9rem;
+  display:inline-block; margin-bottom:15px;
+}
+.ended-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.9);
+  display:none; align-items:center; justify-content:center;
+  z-index:99999; padding:20px;
+}
+.ended-overlay.show { display:flex; }
+.ended-content {
+  background:#fff; border-radius:24px; padding:35px 25px;
+  max-width:420px; width:100%; text-align:center;
+  border-top:8px solid var(--red);
+  animation: popIn .4s cubic-bezier(.68,-.55,.265,1.55);
+}
+.ended-icon { font-size:5rem; margin-bottom:15px; }
+.ended-content h2 { font-family:'Fredoka'; color:var(--red); font-size:1.6rem; margin-bottom:15px; }
+.ended-content p { color:var(--text-dark); font-size:1rem; margin-bottom:20px; line-height:1.5; }
+@media (max-width:600px) {
+  .screen { padding:20px; }
+  .app-header { padding:20px 15px; }
+  .header-title { font-size:1.2rem; }
+  .letter-card { width:42px; height:52px; font-size:1.4rem; }
+  .word-display .the-word, .verb-display .verb-word { font-size:1.8rem; padding:12px 25px; }
+  .two-inputs { grid-template-columns:1fr; }
+  .matching-grid { gap:8px; }
+  .match-card { padding:10px; font-size:.85rem; min-height:55px; line-height:1.2; }
+  .match-column-title { font-size:.85rem; padding:6px; }
+  .score-big { font-size:3.5rem; }
+  .result-emoji { font-size:4rem; }
+  .timer-display { font-size:1rem; padding:8px 14px; min-width:80px; }
+}
+</style>
+</head>
+<body>
+
+<span class="bg-decoration" style="top:10%; left:5%;">ðŸ“š</span>
+<span class="bg-decoration" style="top:20%; right:8%; animation-delay:1s;">âœï¸</span>
+<span class="bg-decoration" style="bottom:15%; left:8%; animation-delay:2s;">â­</span>
+<span class="bg-decoration" style="bottom:25%; right:5%; animation-delay:3s;">ðŸŽ¨</span>
+<span class="bg-decoration" style="top:60%; left:3%; animation-delay:1.5s;">ðŸŒŸ</span>
+
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-title"><span>ðŸ“</span> Unit 3 Dictation Test</div>
+    <div class="header-subtitle">ðŸŒŸ <strong>Third Event</strong> | Grade 5</div>
+    <div class="header-credit">âœ¨ Prepared by Mr. Ahmed Gomaa âœ¨</div>
+  </header>
+
+  <div class="screen active" id="startScreen">
+    <div class="start-emoji">ðŸŽ¯</div>
+    <h2 class="start-title">Ready to test your skills?</h2>
+    <div class="form-group">
+      <label for="studentName"><i class="fas fa-user"></i> Your Full Name</label>
+      <input type="text" id="studentName" placeholder="Type your full name here..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="studentClass"><i class="fas fa-users"></i> Your Class</label>
+      <select id="studentClass">
+        <option value="">Choose your class...</option>
+        <option value="5B">Grade 5 - Class B</option>
+        <option value="5D">Grade 5 - Class D</option>
+        <option value="5F">Grade 5 - Class F</option>
+      </select>
+    </div>
+    <div class="notice-box">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <strong>Anti-Cheating Rules â€” Read Carefully!</strong>
+        <ul>
+          <li>â±ï¸ <strong>40 seconds</strong> for typing questions, <strong>30 seconds</strong> for matching.</li>
+          <li>ðŸ”’ Test opens in <strong>fullscreen</strong>. Leaving it counts as a violation.</li>
+          <li>ðŸš¨ <strong>2 warnings</strong> only â€” 3rd time = test ends automatically.</li>
+          <li>âœ‹ No copy, paste, or right-click allowed.</li>
+          <li>ðŸŽ¯ You can take this test <strong>ONLY ONCE</strong>. Max score: <strong>10</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn btn-start" id="startBtn">
+      <i class="fas fa-play-circle"></i> Start the Test!
+    </button>
+  </div>
+
+  <div class="screen" id="quizScreen">
+    <div class="progress-container">
+      <div class="part-dot active" data-part="A">ðŸ”¤</div>
+      <div class="part-dot" data-part="B">â†”ï¸</div>
+      <div class="part-dot" data-part="C">ðŸ“š</div>
+      <div class="part-dot" data-part="D">ðŸ”—</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-meta">
+      <div class="q-counter" id="qCounter">Question 1 of 20</div>
+      <div class="timer-display" id="timerDisplay">
+        <i class="fas fa-hourglass-half"></i>
+        <span id="timerText">40</span>s
+      </div>
+      <div class="q-part-label" id="qPartLabel">ðŸ”¤ Scramble</div>
+    </div>
+    <div class="q-content" id="qContent"></div>
+    <div class="q-footer">
+      <button class="btn btn-secondary" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="screen" id="matchingScreen">
+    <div class="progress-container">
+      <div class="part-dot done">ðŸ”¤</div>
+      <div class="part-dot done">â†”ï¸</div>
+      <div class="part-dot done">ðŸ“š</div>
+      <div class="part-dot active">ðŸ”—</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="matchProgressFill" style="width:75%"></div></div>
+    <div class="q-meta">
+      <div class="q-counter">Final Part ðŸ”—</div>
+      <div class="timer-display" id="matchTimerDisplay">
+        <i class="fas fa-hourglass-half"></i>
+        <span id="matchTimerText">30</span>s
+      </div>
+      <div class="q-part-label">ðŸ”— Matching</div>
+    </div>
+    <div class="q-content">
+      <h3 class="q-title">Match each word to its meaning! ðŸŽ¯</h3>
+      <div class="match-instructions">
+        <i class="fas fa-hand-pointer"></i> Tap a <strong>word</strong>, then tap its <strong>meaning</strong>
+      </div>
+      <div class="matching-grid">
+        <div>
+          <div class="match-column-title">ðŸ“ Words</div>
+          <div class="match-column" id="wordsColumn"></div>
+        </div>
+        <div>
+          <div class="match-column-title">ðŸ’¡ Meanings</div>
+          <div class="match-column" id="defsColumn"></div>
+        </div>
+      </div>
+      <div class="match-progress" id="matchProgress">Matched: 0 / 5</div>
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-secondary" id="finishBtn" style="display:none;">
+        Finish Test! <i class="fas fa-flag-checkered"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="resultScreen">
+    <div class="result-screen">
+      <div class="result-emoji" id="resultEmoji">ðŸŽ‰</div>
+      <div class="result-label">YOUR FINAL SCORE</div>
+      <div class="score-big" id="scoreBig">0<small>/10</small></div>
+      <div id="cheatNotice"></div>
+      <div class="result-message" id="resultMessage"></div>
+      <div class="submit-status loading" id="submitStatus">
+        <i class="fas fa-spinner fa-spin"></i> Saving your result...
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="warning-overlay" id="warningOverlay">
+  <div class="warning-content">
+    <div class="warning-icon">âš ï¸</div>
+    <h2 id="warningTitle">Warning!</h2>
+    <div class="warning-count" id="warningCount">Warning 1 of 2</div>
+    <p id="warningText">You left the test page! This is not allowed.<br>If you do it again, your test will be ended immediately.</p>
+    <button class="btn" id="warningOkBtn"><i class="fas fa-check"></i> I Understand</button>
+  </div>
+</div>
+
+<div class="ended-overlay" id="endedOverlay">
+  <div class="ended-content">
+    <div class="ended-icon">ðŸš«</div>
+    <h2>Test Ended!</h2>
+    <p>You left the test page <strong>3 times</strong>.<br>Your test has been ended automatically.</p>
+    <button class="btn" id="endedOkBtn"><i class="fas fa-eye"></i> See My Result</button>
+  </div>
+</div>
+
+<script>
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbylkPTZ022cZ1JiKr_58Ufswl5Xj248eLphTLE57CpDlAysqONg0vTdDotYbk--Pvm_/exec';
+
+// â”€â”€ TIMING (seconds) â”€â”€
+const TIMING = {
+  scramble: 40,   // typing (1 word)
+  synant:   40,   // typing (2 words)
+  verb:     40,   // typing (2 words)
+  matching: 30    // tap per pair
+};
+
+const PART_INFO = {
+  A: { label: 'ðŸ”¤ Scramble' },
+  B: { label: 'â†”ï¸ Synonyms & Antonyms' },
+  C: { label: 'ðŸ“š Verb Forms' },
+  D: { label: 'ðŸ”— Matching' }
+};
+
+const QUESTIONS = [
+  { part:'A', type:'scramble', definition:'to smile', scrambled:'NIGR', answer:'grin', aliases:['grin'] },
+  { part:'A', type:'scramble', definition:'warm and comfortable', scrambled:'YOSC', answer:'cosy', aliases:['cosy','cozy'] },
+  { part:'A', type:'scramble', definition:'clever in a tricky way', scrambled:'YFTRAC', answer:'crafty', aliases:['crafty'] },
+  { part:'A', type:'scramble', definition:'small rivers', scrambled:'SKOORB', answer:'brooks', aliases:['brooks'] },
+  { part:'A', type:'scramble', definition:'happiness', scrambled:'TGHILDE', answer:'delight', aliases:['delight'] },
+  { part:'B', type:'synant', word:'rich', syn:['wealthy'], ant:['poor'] },
+  { part:'B', type:'synant', word:'quiet', syn:['silent'], ant:['loud','noisy'] },
+  { part:'B', type:'synant', word:'happy', syn:['joyful','glad'], ant:['sad','unhappy'] },
+  { part:'B', type:'synant', word:'cry', syn:['sob'], ant:['laugh'] },
+  { part:'B', type:'synant', word:'large', syn:['big','huge'], ant:['small','tiny'] },
+  { part:'C', type:'verb', base:'write', past:['wrote'], pp:['written'] },
+  { part:'C', type:'verb', base:'speak', past:['spoke'], pp:['spoken'] },
+  { part:'C', type:'verb', base:'read', past:['read'], pp:['read'] },
+  { part:'C', type:'verb', base:'make', past:['made'], pp:['made'] },
+  { part:'C', type:'verb', base:'go', past:['went'], pp:['gone'] }
+];
+
+const MATCHING_PAIRS = [
+  { word:'imaginative', definition:'creative' },
+  { word:'stutter', definition:'to repeat words because of a speech problem' },
+  { word:'cordially', definition:'politely' },
+  { word:'mingled', definition:'mixed together' },
+  { word:'flitting', definition:'moving lightly and swiftly' }
+];
+
+const MATCH_COLORS = ['#FF6B6B','#4ECDC4','#FFD93D','#A78BFA','#FF9F43'];
+const MATCH_TEXT_COLORS = ['#fff','#fff','#333','#fff','#fff'];
+
+const state = {
+  studentName:'', studentClass:'',
+  currentIndex:0, totalUnits:0,
+  matchedCount:0, selectedWord:null, usedColors:0,
+  tabExits:0, fsExits:0, warnings:0,
+  timerId:null, timerStart:0, timerDuration:0, timerMode:null,
+  testEnded:false
+};
+
+const startScreen = document.getElementById('startScreen');
+const quizScreen = document.getElementById('quizScreen');
+const matchingScreen = document.getElementById('matchingScreen');
+const resultScreen = document.getElementById('resultScreen');
+const startBtn = document.getElementById('startBtn');
+const nextBtn = document.getElementById('nextBtn');
+const finishBtn = document.getElementById('finishBtn');
+const progressFill = document.getElementById('progressFill');
+const matchProgressFill = document.getElementById('matchProgressFill');
+const qCounter = document.getElementById('qCounter');
+const qPartLabel = document.getElementById('qPartLabel');
+const qContent = document.getElementById('qContent');
+const wordsColumn = document.getElementById('wordsColumn');
+const defsColumn = document.getElementById('defsColumn');
+const matchProgress = document.getElementById('matchProgress');
+const scoreBig = document.getElementById('scoreBig');
+const resultEmoji = document.getElementById('resultEmoji');
+const resultMessage = document.getElementById('resultMessage');
+const submitStatus = document.getElementById('submitStatus');
+const partDots = document.querySelectorAll('.part-dot');
+const timerDisplay = document.getElementById('timerDisplay');
+const timerText = document.getElementById('timerText');
+const matchTimerDisplay = document.getElementById('matchTimerDisplay');
+const matchTimerText = document.getElementById('matchTimerText');
+const warningOverlay = document.getElementById('warningOverlay');
+const warningTitle = document.getElementById('warningTitle');
+const warningText = document.getElementById('warningText');
+const warningCount = document.getElementById('warningCount');
+const warningOkBtn = document.getElementById('warningOkBtn');
+const endedOverlay = document.getElementById('endedOverlay');
+const endedOkBtn = document.getElementById('endedOkBtn');
+const cheatNotice = document.getElementById('cheatNotice');
+
+function normalize(str) {
+  return String(str||'').toLowerCase().trim()
+    .replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function isNameTakenLocal(name) {
+  const names = JSON.parse(localStorage.getItem('dictation_names_v5') || '[]');
+  return names.includes(normalize(name));
+}
+function saveNameLocal(name) {
+  const names = JSON.parse(localStorage.getItem('dictation_names_v5') || '[]');
+  names.push(normalize(name));
+  localStorage.setItem('dictation_names_v5', JSON.stringify(names));
+}
+async function isNameTakenServer(name) {
+  try {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 3500);
+    const res = await fetch(SHEET_URL, { method:'GET', signal:c.signal });
+    clearTimeout(t);
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (data && Array.isArray(data.names)) {
+      return data.names.map(normalize).includes(normalize(name));
+    }
+  } catch(e) {}
+  return false;
+}
+
+// â”€â”€ SCORE FORMATTER (no rounding bugs) â”€â”€
+// units is 0..40 (each 1 unit = 0.25 points)
+function formatScore(units) {
+  const whole = Math.floor(units / 4);
+  const frac = units % 4;
+  if (frac === 0) return whole.toString();
+  if (frac === 1) return whole + '.25';
+  if (frac === 2) return whole + '.5';
+  return whole + '.75';
+}
+
+function getQuestionTime(q) {
+  if (!q) return TIMING.scramble;
+  if (q.type === 'scramble') return TIMING.scramble;
+  if (q.type === 'synant')   return TIMING.synant;
+  if (q.type === 'verb')     return TIMING.verb;
+  return 30;
+}
+
+async function enterFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen) await el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+    else if (el.msRequestFullscreen) await el.msRequestFullscreen();
+  } catch(e) { console.warn('Fullscreen blocked:', e); }
+}
+
+// â”€â”€ TIMER â”€â”€
+function startTimer(seconds, mode) {
+  stopTimer();
+  state.timerDuration = seconds * 1000;
+  state.timerStart = Date.now();
+  state.timerMode = mode;
+  state.timerId = setInterval(tickTimer, 100);
+  tickTimer();
+}
+function tickTimer() {
+  if (!state.timerId) return;
+  const elapsed = Date.now() - state.timerStart;
+  const remaining = Math.max(0, state.timerDuration - elapsed);
+  const secs = Math.ceil(remaining / 1000);
+
+  let el = state.timerMode === 'match' ? matchTimerDisplay : timerDisplay;
+  let txt = state.timerMode === 'match' ? matchTimerText : timerText;
+  if (txt) txt.textContent = secs;
+  if (el) {
+    el.classList.remove('warning','danger');
+    if (secs <= 10) el.classList.add('danger');
+    else if (secs <= 20) el.classList.add('warning');
+  }
+
+  if (remaining <= 0) {
+    stopTimer();
+    if (state.timerMode === 'question') onQuestionTimeUp();
+    else if (state.timerMode === 'match') onMatchingTimeUp();
+  }
+}
+function stopTimer() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+// â”€â”€ ANTI-CHEAT â”€â”€
+function handleViolation(source) {
+  if (state.testEnded) return;
+  if (source === 'tab') state.tabExits++;
+  else if (source === 'fs') state.fsExits++;
+  state.warnings++;
+
+  if (state.warnings >= 3) {
+    endTestDueToCheating();
+    return;
+  }
+  showWarning(state.warnings);
+}
+function showWarning(n) {
+  warningCount.textContent = `Warning ${n} of 2`;
+  if (n === 1) {
+    warningTitle.textContent = 'Warning!';
+    warningText.innerHTML = 'You left the test page! This is <strong>not allowed</strong>.<br>If you do it <strong>again</strong>, your test will be ended immediately.';
+  } else {
+    warningTitle.textContent = 'âš ï¸ Final Warning!';
+    warningText.innerHTML = '<strong>This is your LAST warning!</strong><br>If you leave the page one more time, your test will be ended and your current score will be saved.';
+  }
+  warningOverlay.classList.add('show');
+}
+warningOkBtn.addEventListener('click', () => {
+  warningOverlay.classList.remove('show');
+  if (!document.fullscreenElement) enterFullscreen();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !state.testEnded &&
+      (quizScreen.classList.contains('active') || matchingScreen.classList.contains('active'))) {
+    handleViolation('tab');
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && !state.testEnded &&
+      (quizScreen.classList.contains('active') || matchingScreen.classList.contains('active'))) {
+    handleViolation('fs');
+  }
+});
+
+function endTestDueToCheating() {
+  state.testEnded = true;
+  stopTimer();
+  endedOverlay.classList.add('show');
+}
+endedOkBtn.addEventListener('click', () => {
+  endedOverlay.classList.remove('show');
+  saveNameLocal(state.studentName);
+  finishQuiz(true);
+});
+
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('paste', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// â”€â”€ START â”€â”€
+startBtn.addEventListener('click', async () => {
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value;
+  if (name.length < 3) { alert('âš ï¸ Please enter your full name (at least 3 characters).'); return; }
+  if (!cls) { alert('âš ï¸ Please choose your class.'); return; }
+  if (isNameTakenLocal(name)) {
+    alert('âŒ This name has already taken the test on this device.\nYou can only take it ONCE.');
+    return;
+  }
+  await enterFullscreen();
+  startBtn.disabled = true;
+  startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+  const taken = await isNameTakenServer(name);
+  startBtn.disabled = false;
+  startBtn.innerHTML = '<i class="fas fa-play-circle"></i> Start the Test!';
+  if (taken) {
+    alert('âŒ This name has already taken the test.\nEach student can take it only ONCE.');
+    return;
+  }
+
+  state.studentName = name;
+  state.studentClass = cls;
+  state.currentIndex = 0;
+  state.totalUnits = 0;
+  state.tabExits = 0;
+  state.fsExits = 0;
+  state.warnings = 0;
+  state.testEnded = false;
+
+  startScreen.classList.remove('active');
+  quizScreen.classList.add('active');
+  renderQuestion();
+});
+
+function setPartDots(activePart) {
+  const order = ['A','B','C','D'];
+  const idx = order.indexOf(activePart);
+  partDots.forEach((d,i) => {
+    d.classList.remove('active','done');
+    if (i < idx) d.classList.add('done');
+    else if (i === idx) d.classList.add('active');
+  });
+}
+
+function renderQuestion() {
+  if (state.testEnded) return;
+  const q = QUESTIONS[state.currentIndex];
+  const total = QUESTIONS.length;
+  qCounter.textContent = `Question ${state.currentIndex+1} of ${total}`;
+  qPartLabel.textContent = PART_INFO[q.part].label;
+  setPartDots(q.part);
+  progressFill.style.width = `${(state.currentIndex/total)*100}%`;
+
+  let html = '';
+  if (q.type === 'scramble') {
+    const letters = q.scrambled.split('').map(l => `<div class="letter-card">${l}</div>`).join('');
+    html = `
+      <h3 class="q-title">Unscramble the word from the letters! ðŸ”¤</h3>
+      <div class="scramble-hint">ðŸ’¡ <strong>Clue:</strong> ${q.definition}</div>
+      <div class="letter-cards">${letters}</div>
+      <input type="text" class="answer-input" id="answerInput" placeholder="Type the word..." autocomplete="off" spellcheck="false">`;
+  } else if (q.type === 'synant') {
+    html = `
+      <h3 class="q-title">Find a synonym and an antonym ðŸŽ¯</h3>
+      <div class="word-display"><span class="the-word">${q.word}</span></div>
+      <div class="two-inputs">
+        <div class="input-card syn">
+          <div class="input-label"><i class="fas fa-equals"></i> Synonym (same)</div>
+          <input type="text" class="answer-input" id="synInput" placeholder="Same meaning..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="input-card ant">
+          <div class="input-label"><i class="fas fa-divide"></i> Antonym (opposite)</div>
+          <input type="text" class="answer-input" id="antInput" placeholder="Opposite meaning..." autocomplete="off" spellcheck="false">
+        </div>
+      </div>`;
+  } else if (q.type === 'verb') {
+    html = `
+      <h3 class="q-title">Write the Past Simple and Past Participle âœï¸</h3>
+      <div class="verb-display"><span class="verb-word">${q.base}</span></div>
+      <div class="form-card past">
+        <div class="input-label"><i class="fas fa-clock"></i> Past Simple (2nd form)</div>
+        <input type="text" class="answer-input" id="pastInput" placeholder="Past simple form..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="form-card pp">
+        <div class="input-label"><i class="fas fa-check-double"></i> Past Participle (3rd form)</div>
+        <input type="text" class="answer-input" id="ppInput" placeholder="Past participle form..." autocomplete="off" spellcheck="false">
+      </div>`;
+  }
+  qContent.innerHTML = html;
+
+  const inputs = qContent.querySelectorAll('.answer-input');
+  if (inputs.length) {
+    inputs[0].focus();
+    inputs.forEach(inp => inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); nextBtn.click(); }
+    }));
+  }
+  nextBtn.innerHTML = state.currentIndex === total - 1
+    ? 'Continue to Matching <i class="fas fa-arrow-right"></i>'
+    : 'Next <i class="fas fa-arrow-right"></i>';
+
+  startTimer(getQuestionTime(q), 'question');
+}
+
+nextBtn.addEventListener('click', () => {
+  if (state.testEnded) return;
+  stopTimer();
+  submitCurrentQuestion(true);
+});
+
+function submitCurrentQuestion(gradeIt) {
+  const q = QUESTIONS[state.currentIndex];
+  if (q.type === 'scramble') {
+    const el = document.getElementById('answerInput');
+    const val = normalize(el ? el.value : '');
+    const accepted = (q.aliases || [q.answer]).map(normalize);
+    if (gradeIt && accepted.includes(val)) state.totalUnits += 2;  // 0.5 point
+  } else if (q.type === 'synant') {
+    const syn = normalize((document.getElementById('synInput')||{}).value || '');
+    const ant = normalize((document.getElementById('antInput')||{}).value || '');
+    if (gradeIt) {
+      if (q.syn.map(normalize).includes(syn)) state.totalUnits += 1;  // 0.25 point
+      if (q.ant.map(normalize).includes(ant)) state.totalUnits += 1;  // 0.25 point
+    }
+  } else if (q.type === 'verb') {
+    const past = normalize((document.getElementById('pastInput')||{}).value || '');
+    const pp = normalize((document.getElementById('ppInput')||{}).value || '');
+    if (gradeIt) {
+      if (q.past.map(normalize).includes(past)) state.totalUnits += 1;  // 0.25 point
+      if (q.pp.map(normalize).includes(pp)) state.totalUnits += 1;      // 0.25 point
+    }
+  }
+  state.currentIndex++;
+  if (state.currentIndex >= QUESTIONS.length) {
+    quizScreen.classList.remove('active');
+    matchingScreen.classList.add('active');
+    setupMatching();
+  } else {
+    renderQuestion();
+  }
+}
+
+function onQuestionTimeUp() {
+  submitCurrentQuestion(false);
+}
+
+// â”€â”€ MATCHING â”€â”€
+function setupMatching() {
+  if (state.testEnded) return;
+  const words = MATCHING_PAIRS.map(p => p.word);
+  const defs = shuffle(MATCHING_PAIRS.map(p => ({ def:p.definition, word:p.word })));
+  wordsColumn.innerHTML = words.map(w => `<div class="match-card word" data-word="${w}">${w}</div>`).join('');
+  defsColumn.innerHTML = defs.map(d => `<div class="match-card def" data-def="${d.word}">${d.def}</div>`).join('');
+  wordsColumn.querySelectorAll('.match-card.word').forEach(el => el.addEventListener('click', () => onWordClick(el)));
+  defsColumn.querySelectorAll('.match-card.def').forEach(el => el.addEventListener('click', () => onDefClick(el)));
+  state.matchedCount = 0;
+  state.usedColors = 0;
+  state.selectedWord = null;
+  updateMatchProgress();
+  startTimer(TIMING.matching, 'match');
+}
+
+function onWordClick(el) {
+  if (el.classList.contains('locked')) return;
+  wordsColumn.querySelectorAll('.match-card.selected').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedWord = el;
+}
+
+function onDefClick(el) {
+  if (el.classList.contains('locked')) return;
+  if (!state.selectedWord) {
+    el.style.animation = 'shake .4s';
+    setTimeout(() => el.style.animation = '', 400);
+    return;
+  }
+  const word = state.selectedWord;
+  const isCorrect = word.dataset.word === el.dataset.def;
+  const color = MATCH_COLORS[state.usedColors % MATCH_COLORS.length];
+  const textColor = MATCH_TEXT_COLORS[state.usedColors % MATCH_TEXT_COLORS.length];
+  state.usedColors++;
+
+  [word, el].forEach(card => {
+    card.classList.add('locked');
+    card.style.background = color;
+    card.style.color = textColor;
+    card.classList.remove('selected');
+  });
+  if (isCorrect) {
+    word.classList.add('correct'); el.classList.add('correct');
+    state.totalUnits += 2;  // 0.5 point
+  } else {
+    word.classList.add('wrong'); el.classList.add('wrong');
+  }
+  state.selectedWord = null;
+  state.matchedCount++;
+  updateMatchProgress();
+  stopTimer();
+
+  if (state.matchedCount >= MATCHING_PAIRS.length) {
+    setTimeout(() => { finishBtn.style.display = 'flex'; }, 400);
+  } else {
+    startTimer(TIMING.matching, 'match');
+  }
+}
+
+function updateMatchProgress() {
+  matchProgress.textContent = `Matched: ${state.matchedCount} / ${MATCHING_PAIRS.length}`;
+}
+
+function onMatchingTimeUp() {
+  if (state.matchedCount >= MATCHING_PAIRS.length) return;
+  const word = state.selectedWord || wordsColumn.querySelector('.match-card.word:not(.locked)');
+  if (!word) return;
+  word.classList.add('locked','wrong','timeout');
+  word.classList.remove('selected');
+  word.textContent = word.dataset.word + ' â°';
+  state.selectedWord = null;
+  state.matchedCount++;
+  updateMatchProgress();
+
+  if (state.matchedCount >= MATCHING_PAIRS.length) {
+    defsColumn.querySelectorAll('.match-card.def:not(.locked)').forEach(d => {
+      d.classList.add('locked');
+      d.style.background = '#bdc3c7';
+      d.style.color = '#555';
+    });
+    finishBtn.style.display = 'flex';
+    stopTimer();
+  } else {
+    startTimer(TIMING.matching, 'match');
+  }
+}
+
+finishBtn.addEventListener('click', () => finishQuiz(false));
+
+// â”€â”€ FINISH â”€â”€
+function finishQuiz(wasCheating) {
+  stopTimer();
+  state.testEnded = true;
+  matchingScreen.classList.remove('active');
+  quizScreen.classList.remove('active');
+  resultScreen.classList.add('active');
+  matchProgressFill.style.width = '100%';
+  progressFill.style.width = '100%';
+  partDots.forEach(d => { d.classList.remove('active'); d.classList.add('done'); });
+
+  // âš ï¸ CAP units at 40 (max). No rounding â€” exact quarter points.
+  const safeUnits = Math.min(state.totalUnits, 40);
+  const finalScore = safeUnits / 4;   // 0, 0.25, 0.5, ..., 10 â€” always exact
+  const display = formatScore(safeUnits);
+  scoreBig.innerHTML = `${display}<small>/10</small>`;
+
+  if (state.tabExits > 0 || state.fsExits > 0) {
+    cheatNotice.innerHTML = `<div class="cheat-notice">
+      ðŸš¨ <strong>Note:</strong> You left the test page <strong>${state.warnings}</strong> time(s) during the test.
+      Your teacher will be notified.
+    </div>`;
+  } else {
+    cheatNotice.innerHTML = '';
+  }
+
+  let emoji, cls, msg;
+  if (wasCheating) {
+    emoji = 'ðŸš«'; cls = 'poor';
+    msg = '<i class="fas fa-exclamation-triangle"></i> Your test was ended because you left the page 3 times. Your current score has been saved.';
+  } else if (finalScore >= 9) {
+    emoji = 'ðŸ†'; cls = 'excellent';
+    msg = '<i class="fas fa-star"></i> Outstanding! You are a spelling champion! ðŸŒŸ Amazing work!';
+  } else if (finalScore >= 7) {
+    emoji = 'ðŸŽ‰'; cls = 'good';
+    msg = '<i class="fas fa-thumbs-up"></i> Great job! You did really well! Keep up the good work! ðŸ‘';
+  } else if (finalScore >= 5) {
+    emoji = 'ðŸ‘'; cls = 'average';
+    msg = '<i class="fas fa-smile"></i> Good effort! Review the vocabulary and practice a bit more. You can do it! ðŸ’ª';
+  } else {
+    emoji = 'ðŸ“š'; cls = 'poor';
+    msg = '<i class="fas fa-book"></i> Keep practicing! Review the Unit 3 vocabulary carefully and try again next time. ðŸŒ±';
+  }
+  resultEmoji.textContent = emoji;
+  resultMessage.className = 'result-message ' + cls;
+  resultMessage.innerHTML = msg;
+
+  if (!wasCheating && finalScore >= 7) launchConfetti();
+  saveNameLocal(state.studentName);
+  submitResult(finalScore);
+}
+
+async function submitResult(score) {
+  submitStatus.className = 'submit-status loading';
+  submitStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving your result...';
+  const payload = {
+    name: state.studentName,
+    score: score,
+    className: state.studentClass,
+    tabExits: state.tabExits,
+    fsExits: state.fsExits,
+    warnings: state.warnings
+  };
+  try {
+    await fetch(SHEET_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    submitStatus.className = 'submit-status success';
+    submitStatus.innerHTML = '<i class="fas fa-check-circle"></i> Your result has been saved successfully! âœ“';
+  } catch (err) {
+    submitStatus.className = 'submit-status error';
+    submitStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not save result. Please contact your teacher.';
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#FF6B6B','#4ECDC4','#FFD93D','#A78BFA','#FF9F43','#0b525b'];
+  const emojis = ['ðŸŽ‰','â­','ðŸŒŸ','âœ¨','ðŸŽŠ','ðŸ†'];
+  for (let i=0; i<80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      if (Math.random() > .5) {
+        c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        c.style.fontSize = (15 + Math.random()*15) + 'px';
+      } else {
+        c.style.width = (8 + Math.random()*8) + 'px';
+        c.style.height = (8 + Math.random()*8) + 'px';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+      }
+      c.style.left = Math.random()*100 + 'vw';
+      const dur = 2 + Math.random()*2.5;
+      c.style.animationDuration = dur + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), dur*1000);
+    }, i*35);
+  }
+}
+
+window.addEventListener('beforeunload', (e) => {
+  if (!state.testEnded &&
+      (quizScreen.classList.contains('active') || matchingScreen.classList.contains('active'))) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
